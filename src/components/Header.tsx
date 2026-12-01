@@ -1,3 +1,4 @@
+import { CUSTOMIZER_ENABLED } from '../config/features';
 import React, { useMemo, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { ArrowUpRight, Menu, Search, ShoppingBag, X } from 'lucide-react';
@@ -9,7 +10,7 @@ import { EDITORIAL_EASE } from './EditorialMotion';
 const LEFT_NAV_ITEMS = [
   { label: 'Đặt bánh trước', path: '/banh' },
   { label: 'Có sẵn hôm nay', path: '/banh-san' },
-  { label: 'Tự thiết kế', path: '/tu-thiet-ke' },
+  ...(CUSTOMIZER_ENABLED ? [{ label: 'Tự thiết kế', path: '/tu-thiet-ke' }] : []),
 ];
 
 const RIGHT_NAV_ITEMS = [
@@ -381,14 +382,16 @@ export function Header() {
                     <p className="text-sm text-text-muted">
                       Không tìm thấy mẫu bánh phù hợp với "{searchQuery}".
                     </p>
-                    <button
-                      type="button"
-                      onClick={() => navigate('/tu-thiet-ke')}
-                      className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-brand-lime text-brand-blue text-xs font-bold hover:bg-brand-lime-hover transition-colors"
-                    >
-                      <span>Mở Studio Tự thiết kế theo ý riêng</span>
-                      <ArrowUpRight className="w-3.5 h-3.5" />
-                    </button>
+                    {CUSTOMIZER_ENABLED && (
+                      <button
+                        type="button"
+                        onClick={() => navigate('/tu-thiet-ke')}
+                        className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-brand-lime text-brand-blue text-xs font-bold hover:bg-brand-lime-hover transition-colors"
+                      >
+                        <span>Mở Studio Tự thiết kế theo ý riêng</span>
+                        <ArrowUpRight className="w-3.5 h-3.5" />
+                      </button>
+                    )}
                   </div>
                 )}
               </div>

@@ -1,3 +1,4 @@
+import { CUSTOMIZER_ENABLED, CUSTOM_CAKE_PATH } from '../config/features';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   AnimatePresence,
@@ -1788,11 +1789,11 @@ export function ReadyCakesPage() {
                 type="button"
                 whileHover={{ y: -2 }}
                 whileTap={{ scale: 0.97 }}
-                onClick={() => navigate('/tu-thiet-ke')}
+                onClick={() => navigate(CUSTOM_CAKE_PATH)}
                 className="shrink-0 inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-brand-blue text-white text-xs sm:text-sm font-extrabold hover:bg-brand-pink transition-colors self-start sm:self-auto whitespace-nowrap shadow-sm"
               >
                 <Sparkles className="w-4 h-4 text-brand-lime" />
-                <span>Tự thiết kế bánh</span>
+                <span>{CUSTOMIZER_ENABLED ? 'Tự thiết kế bánh' : 'Gửi yêu cầu tư vấn'}</span>
                 <ArrowRight className="w-4 h-4" />
               </motion.button>
             </div>

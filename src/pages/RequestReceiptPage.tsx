@@ -1,3 +1,4 @@
+import { CUSTOMIZER_ENABLED } from '../config/features';
 import React, { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import {
@@ -208,13 +209,15 @@ export function RequestReceiptPage({ orderCode }: RequestReceiptPageProps) {
                 >
                   Đặt bánh trước
                 </button>
-                <button
-                  type="button"
-                  onClick={() => navigate('/tu-thiet-ke')}
-                  className="px-6 py-3 rounded-full border border-brand-blue/25 bg-white text-brand-blue text-sm font-bold hover:border-brand-blue transition-colors"
-                >
-                  Tự thiết kế bánh
-                </button>
+                {CUSTOMIZER_ENABLED && (
+                  <button
+                    type="button"
+                    onClick={() => navigate('/tu-thiet-ke')}
+                    className="px-6 py-3 rounded-full border border-brand-blue/25 bg-white text-brand-blue text-sm font-bold hover:border-brand-blue transition-colors"
+                  >
+                    Tự thiết kế bánh
+                  </button>
+                )}
               </div>
             </div>
           </div>

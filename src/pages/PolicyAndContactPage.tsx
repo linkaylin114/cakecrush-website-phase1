@@ -1,3 +1,4 @@
+import { CUSTOMIZER_ENABLED, CUSTOM_CAKE_PATH } from '../config/features';
 import React, { useMemo, useRef, useState } from 'react';
 import {
   AnimatePresence,
@@ -86,8 +87,8 @@ const ORDERING_STEPS: OrderStepItem[] = [
     image: CAKE_IMAGES.mousseBerry,
     stageTone: 'cream',
     stagePattern: 'halo',
-    ctaLabel: 'Thử tự thiết kế bánh',
-    ctaPath: '/tu-thiet-ke',
+    ctaLabel: CUSTOMIZER_ENABLED ? 'Thử tự thiết kế bánh' : 'Gửi yêu cầu tư vấn',
+    ctaPath: CUSTOM_CAKE_PATH,
   },
   {
     num: '03',
@@ -158,7 +159,8 @@ const POLICY_FAQS = [
     tag: 'Tùy chỉnh bánh',
     question: 'Tôi có thể thay đổi kích thước, hương vị và trang trí theo ý thích không?',
     answer:
-      'Có. Mỗi dòng bánh tại Cake Crush có những tùy chọn kích thước, hương vị và chi tiết trang trí riêng để giữ trọn hương vị cũng như thẩm mỹ của bánh. Nếu có ý tưởng riêng, bạn có thể bắt đầu tại mục "Tự thiết kế".',
+      'Có. Mỗi dòng bánh tại Cake Crush có những tùy chọn kích thước, hương vị và chi tiết trang trí riêng để giữ trọn hương vị cũng như thẩm mỹ của bánh. Nếu có ý tưởng riêng, bạn có thể ' +
+        (CUSTOMIZER_ENABLED ? 'bắt đầu tại mục "Tự thiết kế".' : 'gửi yêu cầu tư vấn để Cake Crush cùng bạn lên mẫu.'),
   },
   {
     id: 'delivery-time',
@@ -172,7 +174,9 @@ const POLICY_FAQS = [
     tag: 'Bánh sự kiện',
     question: 'Cake Crush có nhận bánh tiệc, bánh cưới hoặc thiết kế theo chủ đề riêng không?',
     answer:
-      'Có. Với các dịp đặc biệt như tiệc kỷ niệm, lễ cưới hay sự kiện riêng, bạn có thể bắt đầu từ mục "Tự thiết kế" hoặc gửi yêu cầu tư vấn sự kiện để Cake Crush cùng bạn tạo nên chiếc bánh phù hợp nhất.',
+      'Có. Với các dịp đặc biệt như tiệc kỷ niệm, lễ cưới hay sự kiện riêng, bạn có thể ' +
+        (CUSTOMIZER_ENABLED ? 'bắt đầu từ mục "Tự thiết kế" hoặc gửi' : 'gửi') +
+        ' yêu cầu tư vấn sự kiện để Cake Crush cùng bạn tạo nên chiếc bánh phù hợp nhất.',
   },
 ];
 
@@ -985,16 +989,18 @@ export function PolicyAndContactPage({ mode }: PolicyAndContactPageProps) {
                         <span>Có sẵn hôm nay</span>
                       </motion.button>
 
-                      <motion.button
-                        type="button"
-                        whileHover={{ y: -2 }}
-                        whileTap={{ scale: 0.97 }}
-                        onClick={() => navigate('/tu-thiet-ke')}
-                        className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full border border-white/30 bg-white/10 text-white text-sm font-bold hover:bg-white hover:text-brand-blue transition-colors whitespace-nowrap"
-                      >
-                        <Wand2 className="w-4 h-4" />
-                        <span>Tự thiết kế</span>
-                      </motion.button>
+                      {CUSTOMIZER_ENABLED && (
+                        <motion.button
+                          type="button"
+                          whileHover={{ y: -2 }}
+                          whileTap={{ scale: 0.97 }}
+                          onClick={() => navigate('/tu-thiet-ke')}
+                          className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full border border-white/30 bg-white/10 text-white text-sm font-bold hover:bg-white hover:text-brand-blue transition-colors whitespace-nowrap"
+                        >
+                          <Wand2 className="w-4 h-4" />
+                          <span>Tự thiết kế</span>
+                        </motion.button>
+                      )}
                     </div>
                   </div>
 

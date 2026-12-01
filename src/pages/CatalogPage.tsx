@@ -1,3 +1,4 @@
+import { CUSTOMIZER_ENABLED, CUSTOM_CAKE_PATH } from '../config/features';
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   AnimatePresence,
@@ -726,6 +727,7 @@ export function CatalogPage() {
               >
                 Cần gấp? Có sẵn hôm nay
               </motion.button>
+              {CUSTOMIZER_ENABLED && (
               <motion.button
                 type="button"
                 whileHover={{ y: -2 }}
@@ -742,6 +744,7 @@ export function CatalogPage() {
                 <Sparkles className="w-4 h-4" />
                 <span>Tự thiết kế mẫu riêng</span>
               </motion.button>
+              )}
             </motion.div>
           </div>
 
@@ -1287,7 +1290,9 @@ export function CatalogPage() {
                   Chưa tìm thấy mẫu bánh khớp với bộ lọc hiện tại
                 </p>
                 <p className="text-sm text-text-muted max-w-md mx-auto">
-                  Thử đặt lại bộ lọc hoặc chuyển sang Studio Tự thiết kế để phác họa mẫu bánh theo ý riêng của bạn.
+                  {CUSTOMIZER_ENABLED
+                    ? 'Thử đặt lại bộ lọc hoặc chuyển sang Studio Tự thiết kế để phác họa mẫu bánh theo ý riêng của bạn.'
+                    : 'Thử đặt lại bộ lọc hoặc gửi yêu cầu tư vấn để Cake Crush cùng bạn lên mẫu bánh theo ý riêng.'}
                 </p>
                 <div className="flex flex-wrap justify-center gap-3 pt-2">
                   <button
@@ -1300,10 +1305,10 @@ export function CatalogPage() {
                   </button>
                   <button
                     type="button"
-                    onClick={() => navigate('/tu-thiet-ke')}
+                    onClick={() => navigate(CUSTOM_CAKE_PATH)}
                     className="px-6 py-3 rounded-full bg-brand-lime text-brand-blue text-sm font-bold hover:bg-brand-lime-hover transition-colors"
                   >
-                    Mở Studio Tự thiết kế
+                    {CUSTOMIZER_ENABLED ? 'Mở Studio Tự thiết kế' : 'Gửi yêu cầu tư vấn'}
                   </button>
                 </div>
               </div>
@@ -1336,17 +1341,19 @@ export function CatalogPage() {
             </p>
 
             <div className="flex flex-wrap items-center gap-3.5 pt-2">
-              <motion.button
-                type="button"
-                whileHover={{ y: -2 }}
-                whileTap={{ scale: 0.97 }}
-                onClick={() => navigate('/tu-thiet-ke')}
-                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-brand-lime text-brand-blue text-sm font-extrabold hover:bg-white transition-colors whitespace-nowrap shadow-md"
-              >
-                <Sparkles className="w-4 h-4" />
-                <span>Tự thiết kế bánh</span>
-                <ArrowRight className="w-4 h-4" />
-              </motion.button>
+              {CUSTOMIZER_ENABLED && (
+                <motion.button
+                  type="button"
+                  whileHover={{ y: -2 }}
+                  whileTap={{ scale: 0.97 }}
+                  onClick={() => navigate('/tu-thiet-ke')}
+                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-brand-lime text-brand-blue text-sm font-extrabold hover:bg-white transition-colors whitespace-nowrap shadow-md"
+                >
+                  <Sparkles className="w-4 h-4" />
+                  <span>Tự thiết kế bánh</span>
+                  <ArrowRight className="w-4 h-4" />
+                </motion.button>
+              )}
               <motion.button
                 type="button"
                 whileHover={{ y: -2 }}
@@ -1367,7 +1374,7 @@ export function CatalogPage() {
                 style={{ y: bespokePhotoBackY }}
                 whileHover={{ rotate: -2, scale: 1.03 }}
                 transition={{ type: 'spring', stiffness: 320, damping: 20 }}
-                onClick={() => navigate('/tu-thiet-ke')}
+                onClick={() => navigate(CUSTOM_CAKE_PATH)}
                 className="cursor-pointer absolute left-0 top-5 w-[58%] bg-white p-2.5 pb-6 shadow-xl -rotate-6 border border-brand-blue/10"
               >
                 <WashiTape
@@ -1392,7 +1399,7 @@ export function CatalogPage() {
                 style={{ y: bespokePhotoFrontY }}
                 whileHover={{ rotate: 1, scale: 1.04 }}
                 transition={{ type: 'spring', stiffness: 320, damping: 20 }}
-                onClick={() => navigate('/tu-thiet-ke')}
+                onClick={() => navigate(CUSTOM_CAKE_PATH)}
                 className="cursor-pointer absolute right-0 top-0 w-[62%] bg-brand-cream p-2.5 pb-7 shadow-2xl rotate-[4deg] border border-brand-blue/10 z-10"
               >
                 <WashiTape
@@ -1415,8 +1422,8 @@ export function CatalogPage() {
               {/* Interactive Official Cake Crush Sticker overlapping collage corner */}
               <motion.button
                 type="button"
-                onClick={() => navigate('/tu-thiet-ke')}
-                aria-label="Our cakes, your crush — Mở Studio tự thiết kế"
+                onClick={() => navigate(CUSTOM_CAKE_PATH)}
+                aria-label={CUSTOMIZER_ENABLED ? 'Our cakes, your crush — Mở Studio tự thiết kế' : 'Our cakes, your crush — Gửi yêu cầu tư vấn'}
                 whileHover={{ scale: 1.18, rotate: -6, y: -4 }}
                 whileTap={{ scale: 0.95 }}
                 transition={{ type: 'spring', stiffness: 420, damping: 16 }}

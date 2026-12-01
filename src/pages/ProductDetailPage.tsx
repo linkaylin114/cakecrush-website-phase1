@@ -1,3 +1,4 @@
+import { CUSTOMIZER_ENABLED } from '../config/features';
 import React, { useEffect, useMemo, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import {
@@ -567,6 +568,7 @@ export function ProductDetailPage({ slug }: ProductDetailPageProps) {
               </div>
 
               {/* Compact Studio Callout */}
+              {CUSTOMIZER_ENABLED && (
               <div className="rounded-3xl bg-brand-pink-soft/75 border border-brand-pink/20 px-4 py-3.5 flex items-center justify-between gap-3">
                 <div className="min-w-0">
                   <p className="text-xs font-extrabold text-brand-blue flex items-center gap-1.5">
@@ -588,6 +590,7 @@ export function ProductDetailPage({ slug }: ProductDetailPageProps) {
                   Mở Studio →
                 </button>
               </div>
+              )}
             </div>
 
             {/* =================================================================

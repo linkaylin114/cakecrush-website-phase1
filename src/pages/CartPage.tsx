@@ -1,3 +1,4 @@
+import { CUSTOMIZER_ENABLED } from '../config/features';
 import React from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import {
@@ -63,13 +64,15 @@ export function CartPage() {
                   >
                     Có sẵn hôm nay
                   </motion.button>
-                  <button
-                    type="button"
-                    onClick={() => navigate('/tu-thiet-ke')}
-                    className="px-6 py-3.5 rounded-full border border-brand-blue/25 bg-white text-brand-blue text-sm font-bold hover:border-brand-blue transition-colors"
-                  >
-                    Tự thiết kế
-                  </button>
+                  {CUSTOMIZER_ENABLED && (
+                    <button
+                      type="button"
+                      onClick={() => navigate('/tu-thiet-ke')}
+                      className="px-6 py-3.5 rounded-full border border-brand-blue/25 bg-white text-brand-blue text-sm font-bold hover:border-brand-blue transition-colors"
+                    >
+                      Tự thiết kế
+                    </button>
+                  )}
                 </div>
               </div>
             </EditorialReveal>

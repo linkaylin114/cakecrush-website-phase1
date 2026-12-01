@@ -3,6 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
+import { CUSTOMIZER_ENABLED } from './config/features';
 import React from 'react';
 import { AnimatePresence, motion, MotionConfig } from 'motion/react';
 import { AppProvider, useApp } from './context/AppContext';
@@ -57,6 +58,10 @@ function AppShell() {
     if (normalized.startsWith('/banh/')) {
       const slug = decodeURIComponent(normalized.slice('/banh/'.length));
       return <ProductDetailPage slug={slug} />;
+    }
+
+    if (!CUSTOMIZER_ENABLED && (normalized === '/tu-thiet-ke' || normalized.startsWith('/tu-thiet-ke/'))) {
+      return <CatalogPage />;
     }
 
     if (normalized === '/tu-thiet-ke') {

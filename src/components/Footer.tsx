@@ -1,3 +1,4 @@
+import { CUSTOMIZER_ENABLED } from '../config/features';
 import React from 'react';
 import { useApp } from '../context/AppContext';
 import { OFFICIAL_LOGO_URL } from '../data/catalog';
@@ -45,15 +46,17 @@ export function Footer() {
                   Có sẵn hôm nay
                 </button>
               </li>
-              <li>
-                <button
-                  type="button"
-                  onClick={() => navigate('/tu-thiet-ke')}
-                  className="hover:text-brand-pink transition-colors"
-                >
-                  Tự thiết kế bánh
-                </button>
-              </li>
+              {CUSTOMIZER_ENABLED && (
+                <li>
+                  <button
+                    type="button"
+                    onClick={() => navigate('/tu-thiet-ke')}
+                    className="hover:text-brand-pink transition-colors"
+                  >
+                    Tự thiết kế bánh
+                  </button>
+                </li>
+              )}
               <li>
                 <button
                   type="button"

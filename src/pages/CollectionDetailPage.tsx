@@ -1,3 +1,4 @@
+import { CUSTOMIZER_ENABLED, CUSTOM_CAKE_PATH } from '../config/features';
 import React, { useMemo, useState } from 'react';
 import { motion } from 'motion/react';
 import {
@@ -166,13 +167,15 @@ export function CollectionDetailPage({ slug }: CollectionDetailPageProps) {
                     >
                       Xem các dòng bánh đang nhận đặt →
                     </button>
-                    <button
-                      type="button"
-                      onClick={() => navigate('/tu-thiet-ke')}
-                      className="text-xs font-bold text-brand-pink hover:text-brand-blue transition-colors"
-                    >
-                      Tự thiết kế theo phong cách tương tự →
-                    </button>
+                    {CUSTOMIZER_ENABLED && (
+                      <button
+                        type="button"
+                        onClick={() => navigate('/tu-thiet-ke')}
+                        className="text-xs font-bold text-brand-pink hover:text-brand-blue transition-colors"
+                      >
+                        Tự thiết kế theo phong cách tương tự →
+                      </button>
+                    )}
                   </div>
                 </div>
               ) : (
@@ -564,7 +567,7 @@ export function CollectionDetailPage({ slug }: CollectionDetailPageProps) {
                   type="button"
                   onClick={() => {
                     setActiveLightbox(null);
-                    navigate('/tu-thiet-ke');
+                    navigate(CUSTOM_CAKE_PATH);
                   }}
                   className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-brand-blue text-white text-xs font-semibold hover:bg-brand-pink transition-colors"
                 >

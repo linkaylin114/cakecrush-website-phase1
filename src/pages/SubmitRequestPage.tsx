@@ -1,3 +1,4 @@
+import { CUSTOMIZER_ENABLED } from '../config/features';
 import React, { useMemo, useRef, useState } from 'react';
 import { motion } from 'motion/react';
 import {
@@ -115,7 +116,9 @@ export function SubmitRequestPage() {
                 Chưa có bánh trong giỏ yêu cầu
               </h1>
               <p className="text-sm text-text-muted leading-relaxed">
-                Hãy chọn mẫu bánh hoặc tự thiết kế bánh trước khi điền thông tin nhận bánh và gửi yêu cầu tới Cake Crush.
+                {CUSTOMIZER_ENABLED
+                  ? 'Hãy chọn mẫu bánh hoặc tự thiết kế bánh trước khi điền thông tin nhận bánh và gửi yêu cầu tới Cake Crush.'
+                  : 'Hãy chọn mẫu bánh trước khi điền thông tin nhận bánh và gửi yêu cầu tới Cake Crush.'}
               </p>
               <button
                 type="button"

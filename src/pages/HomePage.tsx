@@ -1,3 +1,4 @@
+import { CUSTOMIZER_ENABLED, CUSTOM_CAKE_PATH } from '../config/features';
 import React from 'react';
 import { motion } from 'motion/react';
 import {
@@ -106,11 +107,11 @@ export function HomePage() {
               <div className="pt-1 flex items-center justify-between gap-4 max-w-md">
                 <button
                   type="button"
-                  onClick={() => navigate('/tu-thiet-ke')}
+                  onClick={() => navigate(CUSTOM_CAKE_PATH)}
                   className="group inline-flex items-center gap-1.5 text-sm font-semibold text-brand-blue hover:text-brand-pink transition-colors whitespace-nowrap"
                 >
                   <span className="border-b border-brand-blue/35 group-hover:border-brand-pink pb-0.5 transition-colors">
-                    Tự thiết kế chiếc bánh của bạn
+                    {CUSTOMIZER_ENABLED ? 'Tự thiết kế chiếc bánh của bạn' : 'Đặt bánh theo ý tưởng riêng'}
                   </span>
                   <ArrowUpRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                 </button>
@@ -838,14 +839,16 @@ export function HomePage() {
             </div>
 
             <div className="flex flex-wrap items-center gap-3 pt-1">
-              <button
-                type="button"
-                onClick={() => navigate('/tu-thiet-ke')}
-                className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-brand-blue text-white text-sm font-semibold hover:bg-brand-pink transition-colors"
-              >
-                <Sparkles className="w-4 h-4 text-brand-lime" />
-                <span>Tự thiết kế bánh</span>
-              </button>
+              {CUSTOMIZER_ENABLED && (
+                <button
+                  type="button"
+                  onClick={() => navigate('/tu-thiet-ke')}
+                  className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-brand-blue text-white text-sm font-semibold hover:bg-brand-pink transition-colors"
+                >
+                  <Sparkles className="w-4 h-4 text-brand-lime" />
+                  <span>Tự thiết kế bánh</span>
+                </button>
+              )}
               <button
                 type="button"
                 onClick={() => navigate('/lien-he?topic=event')}
@@ -891,10 +894,10 @@ export function HomePage() {
                   </div>
                   <button
                     type="button"
-                    onClick={() => navigate('/tu-thiet-ke')}
+                    onClick={() => navigate(CUSTOM_CAKE_PATH)}
                     className="px-3.5 py-2 rounded-full bg-brand-lime text-brand-blue text-xs font-bold hover:bg-brand-lime-hover transition-colors shrink-0"
                   >
-                    Thử ngay
+                    {CUSTOMIZER_ENABLED ? 'Thử ngay' : 'Tư vấn ngay'}
                   </button>
                 </div>
               </div>

@@ -127,7 +127,7 @@ export function Footer() {
               Quản trị (Admin)
             </button>
           </div>
-          <p className="font-semibold italic text-brand-pink">Made for your moments.</p>
+          <p className="font-semibold italic text-brand-pink">Our cakes, your crush!</p>
         </div>
       </div>
     </footer>

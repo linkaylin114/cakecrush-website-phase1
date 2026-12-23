@@ -11,10 +11,11 @@ const LEFT_NAV_ITEMS = [
   { label: 'Đặt bánh trước', path: '/banh' },
   { label: 'Có sẵn hôm nay', path: '/banh-san' },
   ...(CUSTOMIZER_ENABLED ? [{ label: 'Tự thiết kế', path: '/tu-thiet-ke' }] : []),
+  { label: 'Bộ sưu tập', path: '/bo-suu-tap' },
 ];
 
 const RIGHT_NAV_ITEMS = [
-  { label: 'Bộ sưu tập', path: '/bo-suu-tap' },
+  { label: 'Tin tức', path: '/tin-tuc' },
   { label: 'Cách đặt bánh', path: '/chinh-sach-dat-banh' },
 ];
 
